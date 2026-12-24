@@ -466,7 +466,9 @@ function showToast(title, message) {
 // Sección del invitado: número de lugares, y letra más pequeña en los nombres muy largos
 document.addEventListener('invitavale:listo', e => {
     const pase = document.querySelector('.pase');
-    if (!pase || !e.detail) return;
+    if (!pase) return;
+    // Sin enlace personal se quita del todo, para no cambiar el orden de los fondos
+    if (!e.detail) { pase.parentElement.remove(); return; }
     pase.classList.toggle('nombre-largo', e.detail.nombre.length > 24);
     document.getElementById('paseNum').textContent = e.detail.lugares;
     document.getElementById('paseTag').textContent = e.detail.lugares === 1 ? 'lugar reservado para' : 'lugares reservados para';
