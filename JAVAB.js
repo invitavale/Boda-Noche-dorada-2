@@ -240,7 +240,7 @@ function updateMusicIcon() {
 
 // Countdown
 function initializeCountdown() {
-    const targetDate = new Date('2026-12-31T10:00:00').getTime();
+    const targetDate = new Date(document.body.dataset.ivFecha) /* la fecha va en <body data-iv-fecha> */.getTime();
     
     function updateCountdown() {
         const now = new Date().getTime();
@@ -420,10 +420,7 @@ function showGifts() {
     if (window.openGiftModal) window.openGiftModal();
 }
 
-// Confirmación de asistencia (Google Form)
-function confirmAttendance() {
-    window.open('https://docs.google.com/forms/d/e/1FAIpQLScxojtt9jqEa84t0NWAciUShVSkWZlxG8qITy1HFrg_ssM1qA/viewform?usp=publish-editor', '_blank', 'noopener');
-}
+
 
 // Sistema de Toast
 function showToast(title, message) {
@@ -465,3 +462,12 @@ function showToast(title, message) {
     clearCaches();
   }
 })();
+
+// Sección del invitado: número de lugares, y letra más pequeña en los nombres muy largos
+document.addEventListener('invitavale:listo', e => {
+    const pase = document.querySelector('.pase');
+    if (!pase || !e.detail) return;
+    pase.classList.toggle('nombre-largo', e.detail.nombre.length > 24);
+    document.getElementById('paseNum').textContent = e.detail.lugares;
+    document.getElementById('paseTag').textContent = e.detail.lugares === 1 ? 'lugar reservado para' : 'lugares reservados para';
+});
